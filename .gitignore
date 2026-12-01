@@ -4,6 +4,7 @@ data/
 dist/
 output/
 *.html
+!docs/*.html
 *.json
 *.log
 *.zip
