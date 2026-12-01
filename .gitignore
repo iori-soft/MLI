@@ -1,0 +1,18 @@
+# Build artifacts & local runtime data
+Mac Legacy Inspector.app/
+data/
+dist/
+output/
+*.html
+*.json
+*.log
+*.zip
+*.dmg
+
+# macOS / Python / Editor
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.env
+*.enc
