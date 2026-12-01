@@ -12,7 +12,7 @@ echo "Building ${APP_NAME}.app (v${VERSION})..."
 rm -rf "${APP_DIR}"
 mkdir -p "${APP_DIR}/Contents/MacOS" "${APP_DIR}/Contents/Resources"
 
-# SwiftUI + Native Scanner バイナリをビルド（macOS 14+ 対応 / Python・Xcode CLT 依存ゼロ）
+# Build native SwiftUI + scanner binary (macOS 14.0+, zero Python / Xcode CLT dependency)
 swiftc \
   -O \
   -target arm64-apple-macos14.0 \
@@ -24,12 +24,12 @@ swiftc \
   "${SCRIPT_DIR}/LegacyScannerEngine.swift" \
   -o "${APP_DIR}/Contents/MacOS/MacLegacyInspector"
 
-# アイコンをバンドル内に同梱
+# Bundle app icon
 if [ -f "${SCRIPT_DIR}/AppIcon.icns" ]; then
   cp "${SCRIPT_DIR}/AppIcon.icns" "${APP_DIR}/Contents/Resources/AppIcon.icns"
 fi
 
-# Info.plist 生成
+# Generate Info.plist
 cat > "${APP_DIR}/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -59,7 +59,7 @@ cat > "${APP_DIR}/Contents/Info.plist" <<EOF
 </plist>
 EOF
 
-# ローカル実行用のアドホック署名
+# Ad-hoc code sign for local execution
 codesign --force --deep --sign - "${APP_DIR}"
 
 echo "Build complete: ${APP_DIR}"
