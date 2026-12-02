@@ -122,7 +122,9 @@ code {
 /* ---------- Faithful Interactive MLI App Preview (Dummy Data) ---------- */
 .preview-shell {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 18px; padding: 16px; box-shadow: var(--shadow-card);
+  border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-card);
+  max-width: 820px;
+  margin-inline: auto;
 }
 
 .preview-bar {
@@ -202,7 +204,7 @@ code {
 }
 
 .mli-body {
-  display: grid; grid-template-columns: 190px 1fr; min-height: 360px;
+  display: grid; grid-template-columns: 166px 1fr; min-height: 300px;
 }
 
 .mli-sidebar {
