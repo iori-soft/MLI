@@ -1,17 +1,4 @@
 (() => {
-  const SHOTS = {
-    ja: {
-      top:  { src: "assets/screenshots/screen-top-ja-light.jpg",  alt: "Mac Legacy Inspector (MLI) トップメニュー（ライトモード）" },
-      list: { src: "assets/screenshots/screen-list-ja-light.jpg", alt: "Mac Legacy Inspector (MLI) 一覧・仕分け画面（ライトモード）" },
-      dark: { src: "assets/screenshots/screen-list-ja-dark.jpg",  alt: "Mac Legacy Inspector (MLI) 一覧・仕分け画面（ダークモード）" }
-    },
-    en: {
-      top:  { src: "assets/screenshots/screen-top-en-dark.jpg",   alt: "Mac Legacy Inspector (MLI) Top Menu (English)" },
-      list: { src: "assets/screenshots/screen-list-en-dark.jpg",  alt: "Mac Legacy Inspector (MLI) Triage & Detail View (English)" },
-      dark: { src: "assets/screenshots/screen-top-ja-light.jpg",  alt: "Mac Legacy Inspector (MLI) Light Mode Appearance" }
-    }
-  };
-
   const I18N = {
     en: {
       page_title: "Mac Legacy Inspector (MLI) — Audit Legacy Intel Apps & Leftovers on Apple Silicon",
@@ -29,8 +16,9 @@
       hero_meta_3: "SHA-256 Checksums",
       tab_top: "Top Menu",
       tab_list: "Triage & Detail View",
-      tab_dark: "Light Mode",
-      shot_hint: "Click screenshot to enlarge",
+      tab_theme_dark: "Dark Appearance",
+      tab_theme_light: "Light Appearance",
+      preview_note: "* Interactive UI preview using sample dummy items",
       sec1_title: "Scan Targets & Capabilities",
       sec1_desc: "Direct Mach-O binary inspection combined with macOS System Report comparison",
       st_1_t: "Applications",
@@ -101,8 +89,9 @@
       hero_meta_3: "SHA-256 チェックサム",
       tab_top: "トップ（メニュー一覧）",
       tab_list: "一覧・仕分け画面",
-      tab_dark: "ダークモード",
-      shot_hint: "クリックで拡大表示",
+      tab_theme_dark: "ダーク表示",
+      tab_theme_light: "ライト表示",
+      preview_note: "※ ダミー項目による画面プレビュー（クリックで切替可能）",
       sec1_title: "調査対象と主な機能",
       sec1_desc: "MLI 直接バイナリ解析と macOS システムレポートの突合・稼働状態チェック",
       st_1_t: "アプリケーション",
@@ -159,8 +148,41 @@
     }
   };
 
+  const DUMMY_ITEMS = [
+    {
+      num: 1, name: "LegacyScanner.app", catJa: "アプリ", catEn: "Applications",
+      arch: "Intel (x86_64)", ageJa: "約6.4年前", ageEn: "~6.4 yrs ago", size: "42.8 MB",
+      path: "/Applications/LegacyScanner.app", state: "del",
+      reasonJa: "Intel 専用 (x86_64) アプリ。最終更新から 6 年以上経過。",
+      reasonEn: "Intel-only (x86_64) app. Last modified 6+ years ago."
+    },
+    {
+      num: 2, name: "old-cli-tool", catJa: "/usr/local/bin", catEn: "/usr/local/bin",
+      arch: "Intel (x86_64)", ageJa: "約5.2年前", ageEn: "~5.2 yrs ago", size: "1.4 MB",
+      path: "/usr/local/bin/old-cli-tool", state: "keep",
+      reasonJa: "Intel 専用 (x86_64) コマンド。最終更新から 5 年以上経過。",
+      reasonEn: "Intel-only (x86_64) CLI binary. Last modified 5+ years ago."
+    },
+    {
+      num: 3, name: "com.example.updater.plist", catJa: "LaunchAgents", catEn: "LaunchAgents",
+      arch: "Missing Target", ageJa: "約4.8年前", ageEn: "~4.8 yrs ago", size: "612 bytes",
+      path: "~/Library/LaunchAgents/com.example.updater.plist", state: "del",
+      reasonJa: "起動先バイナリが存在しないリンク切れ常駐設定。",
+      reasonEn: "Broken launchd plist whose target executable no longer exists."
+    },
+    {
+      num: 4, name: "LegacyUSBDriver.kext", catJa: "カーネル拡張 (KEXT)", catEn: "KEXT",
+      arch: "Intel (x86_64)", ageJa: "約7.1年前", ageEn: "~7.1 yrs ago", size: "248 KB",
+      path: "/Library/Extensions/LegacyUSBDriver.kext", state: "none",
+      reasonJa: "未ロードの Intel 専用カーネル拡張 (KEXT)。",
+      reasonEn: "Unloaded Intel-only kernel extension (KEXT)."
+    }
+  ];
+
   let currentLang = "en";
-  let currentShot = "top";
+  let currentView = "top";
+  let isDark = false;
+  let selectedIdx = 0;
 
   function detectLang() {
     const saved = localStorage.getItem("mli_web_lang");
@@ -169,16 +191,164 @@
     return nav.startsWith("ja") ? "ja" : "en";
   }
 
-  function renderShot() {
-    const img = document.getElementById("active-shot");
-    const lbImg = document.getElementById("lightbox-img");
-    if (!img) return;
-    const info = (SHOTS[currentLang] && SHOTS[currentLang][currentShot]) || SHOTS.ja.top;
-    img.src = info.src;
-    img.alt = info.alt;
-    if (lbImg) {
-      lbImg.src = info.src;
-      lbImg.alt = info.alt;
+  function renderAppPreview() {
+    const win = document.getElementById("mli-win");
+    const pane = document.getElementById("mli-main-pane");
+    const sbTop = document.getElementById("sb-btn-top");
+    const sbTotal = document.getElementById("sb-btn-total");
+    const themeBtn = document.getElementById("btn-toggle-theme");
+    if (!win || !pane) return;
+
+    win.classList.toggle("is-dark", isDark);
+    if (themeBtn) {
+      themeBtn.textContent = isDark ? I18N[currentLang].tab_theme_light : I18N[currentLang].tab_theme_dark;
+    }
+
+    const ja = currentLang === "ja";
+    document.getElementById("tb-intel-lbl").textContent = ja ? "Intel 専用のみ表示" : "Intel Only";
+    document.getElementById("sb-sec-1").textContent = ja ? "調査結果" : "Scan Results";
+    document.getElementById("sb-sec-2").textContent = ja ? "判定で絞り込み" : "Assessment";
+    document.getElementById("sb-sec-3").textContent = ja ? "あなたの仕分け" : "Your Triage";
+    document.getElementById("sb-lbl-top").textContent = ja ? "トップ（メニュー一覧）" : "Top Menu";
+    document.getElementById("sb-lbl-total").textContent = ja ? "合計 (MLI+システム…)" : "Total (MLI + SysRep…)";
+    document.getElementById("sb-lbl-mli").textContent = ja ? "MLI調査結果" : "MLI Scan Results";
+    document.getElementById("sb-lbl-sr").textContent = ja ? "システムレポート" : "System Report";
+    document.getElementById("sb-lbl-delcand").textContent = ja ? "削除候補" : "Delete Candidates";
+    document.getElementById("sb-lbl-review").textContent = ja ? "要確認" : "Needs Review";
+    document.getElementById("sb-lbl-caution").textContent = ja ? "削除注意 (稼働/登録)" : "Caution (Active)";
+    document.getElementById("sb-lbl-del").textContent = ja ? "削除" : "Delete";
+    document.getElementById("sb-lbl-keep").textContent = ja ? "残す" : "Keep";
+
+    sbTop.classList.toggle("is-active", currentView === "top");
+    sbTotal.classList.toggle("is-active", currentView === "list");
+
+    if (currentView === "top") {
+      pane.innerHTML = `
+        <div class="mli-top-pane">
+          <div class="mli-top-hero">
+            <div>
+              <h4>${ja ? "Apple Silicon Mac に残っている古い Intel 専用アプリや常駐設定、残骸ファイルを棚卸し・仕分けするツールです。" : "Audit and triage legacy Intel-only apps, launch agents/daemons, and leftovers on your Apple Silicon Mac."}</h4>
+              <p>${ja ? "各カードをクリックすると該当メニューへ移動します。一覧右端の「− / 削除 / 残す」で仕分け後、ゴミ箱移動スクリプト (.txt) を書き出せます。" : "Click any card to open its list. Triage with \"− / Del / Keep\" on each row, then export a Trash-move script (.txt)."}</p>
+            </div>
+            <button type="button" class="mli-rescan-btn">${ja ? "再スキャン" : "Rescan"}</button>
+          </div>
+          <div class="mli-group-hd">
+            <span class="mli-group-num">1</span>
+            <span>${ja ? "調査結果" : "Scan Results"}</span>
+            <span class="mli-group-sub">${ja ? "MLI 直接スキャンと macOS システムレポートの全体・比較結果" : "Combined MLI direct scan and macOS System Report comparison"}</span>
+          </div>
+          <div class="mli-tile-grid">
+            <div class="mli-tile">
+              <div class="mli-tile-top"><span>${ja ? "合計 (MLI+システムレポート)" : "Total (MLI + System Report)"}</span><span style="color:#4f46e5">84</span></div>
+              <div class="mli-tile-desc">${ja ? "MLI 調査結果とシステムレポートのみを重複なしで合わせた全件一覧です。" : "Deduplicated union of all MLI items and System Report-only Intel apps."}</div>
+            </div>
+            <div class="mli-tile">
+              <div class="mli-tile-top"><span>${ja ? "MLI調査結果" : "MLI Scan Results"}</span><span style="color:#0284c7">76</span></div>
+              <div class="mli-tile-desc">${ja ? "アプリ・/usr/local・KEXT・常駐設定・Application Support 等の全件です。" : "All items found by MLI direct scan across apps, daemons, KEXTs, and leftovers."}</div>
+            </div>
+            <div class="mli-tile">
+              <div class="mli-tile-top"><span>${ja ? "システムレポート (Intel+32bit)" : "System Report (Intel+32-bit)"}</span><span style="color:#0d9488">27</span></div>
+              <div class="mli-tile-desc">${ja ? "macOS 標準のシステムレポート (system_profiler) が検出した全件です。" : "All Intel and 32-bit apps reported by macOS System Report."}</div>
+            </div>
+            <div class="mli-tile">
+              <div class="mli-tile-top"><span>${ja ? "両方で一致" : "Matched Both"}</span><span style="color:#16a34a">19</span></div>
+              <div class="mli-tile-desc">${ja ? "MLI とシステムレポートの両方で検出された Intel 専用アプリです。" : "Intel-only apps detected by both MLI and macOS System Report."}</div>
+            </div>
+          </div>
+          <div class="mli-group-hd">
+            <span class="mli-group-num">2</span>
+            <span>${ja ? "判定で絞り込み" : "Filter by Assessment"}</span>
+            <span class="mli-group-sub">${ja ? "古さ・稼働状況に基づく自動分類" : "Automatic classification based on age and runtime status"}</span>
+          </div>
+          <div class="mli-tile-grid">
+            <div class="mli-tile">
+              <div class="mli-tile-top"><span>${ja ? "削除候補" : "Delete Candidates"}</span><span style="color:#dc2626">10</span></div>
+              <div class="mli-tile-desc">${ja ? "停止中かつ Intel 専用＋3年以上未更新、リンク切れ常駐設定など。" : "Stopped Intel-only items older than 3 years, broken plists, unloaded KEXTs."}</div>
+            </div>
+            <div class="mli-tile">
+              <div class="mli-tile-top"><span>${ja ? "要確認" : "Needs Review"}</span><span style="color:#d97706">44</span></div>
+              <div class="mli-tile-desc">${ja ? "3年以内に更新のある Intel 専用項目や、人間の判断が必要な項目。" : "Recently updated Intel-only items or leftovers requiring manual review."}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      const item = DUMMY_ITEMS[selectedIdx] || DUMMY_ITEMS[0];
+      const rowsHtml = DUMMY_ITEMS.map((it, idx) => {
+        const pillClass = it.state === "del" ? "p-del" : (it.state === "keep" ? "p-keep" : "p-none");
+        const pillText = it.state === "del" ? (ja ? "削除" : "Del") : (it.state === "keep" ? (ja ? "残す" : "Keep") : "−");
+        return `
+          <div class="mli-row ${idx === selectedIdx ? "is-selected" : ""}" data-row-idx="${idx}">
+            <span class="mli-row-num">${it.num}</span>
+            <div class="mli-row-mid">
+              <div class="mli-row-line1">
+                <span class="mli-badge-delcand">${ja ? "削除候補" : "Delete"}</span>
+                <span class="mli-row-name">${it.name}</span>
+              </div>
+              <div class="mli-row-sub">${ja ? it.catJa : it.catEn} • ${it.arch} • ${ja ? it.ageJa : it.ageEn}</div>
+            </div>
+            <div class="mli-row-right">
+              <span class="mli-row-size">${it.size}</span>
+              <span class="mli-pill ${pillClass}">${pillText}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      pane.innerHTML = `
+        <div class="mli-split">
+          <div class="mli-list-pane">
+            <div class="mli-search-row">
+              <div class="mli-search-box">${ja ? "名前・パス・根拠で検索..." : "Search by name, path, reason..."}</div>
+              <div class="mli-sort-box">${ja ? "推奨度順 ▾" : "Recommended ▾"}</div>
+            </div>
+            <div class="mli-bulk-row">
+              <span>${ja ? "表示: 84 件 • MLI 合計 2.92 GB" : "Showing: 84 • MLI Total 2.92 GB"}</span>
+              <div class="mli-bulk-btns">
+                <span class="mli-bulk-btn">${ja ? "全選択(削除)" : "Select All (Del)"}</span>
+                <span class="mli-bulk-btn">${ja ? "全解除" : "Clear All"}</span>
+              </div>
+            </div>
+            ${rowsHtml}
+          </div>
+          <div class="mli-detail-pane">
+            <div class="mli-det-tags">
+              <span class="mli-det-tag t-red">${ja ? "削除候補" : "Delete"}</span>
+              <span class="mli-det-tag">${item.arch}</span>
+              <span class="mli-det-tag">${ja ? "停止" : "Stopped"}</span>
+            </div>
+            <h4 class="mli-det-name">${item.name}</h4>
+            <div class="mli-det-box">
+              <div class="mli-det-box-title">${ja ? "仕分け（削除承認）" : "Triage"}</div>
+              <div class="mli-det-btns">
+                <div class="mli-det-btn-del">${ja ? "削除" : "Delete"}</div>
+                <div class="mli-det-btn-keep">${ja ? "残す" : "Keep"}</div>
+              </div>
+            </div>
+            <div class="mli-reason-box">
+              <div class="mli-reason-hd">${ja ? "判定根拠" : "Assessment Reason"}</div>
+              <div>${ja ? item.reasonJa : item.reasonEn}</div>
+            </div>
+            <div class="mli-det-actions">
+              <span class="mli-det-act">${ja ? "Finder で表示" : "Reveal in Finder"}</span>
+              <span class="mli-det-act">${ja ? "パスをコピー" : "Copy Path"}</span>
+              <span class="mli-det-act">${ja ? "AI に相談コピー" : "Copy AI Prompt"}</span>
+            </div>
+            <div class="mli-det-meta">
+              ${ja ? "フルパス" : "Full Path"}
+              <strong>${item.path}</strong>
+              ${ja ? "容量" : "Size"}: ${item.size}
+            </div>
+          </div>
+        </div>
+      `;
+
+      pane.querySelectorAll(".mli-row[data-row-idx]").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedIdx = Number(row.getAttribute("data-row-idx"));
+          renderAppPreview();
+        });
+      });
     }
   }
 
@@ -198,7 +368,7 @@
       btn.classList.toggle("is-active", btn.getAttribute("data-lang") === lang);
     });
 
-    renderShot();
+    renderAppPreview();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -206,24 +376,30 @@
       btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")));
     });
 
-    document.querySelectorAll(".shot-tab[data-shot]").forEach(btn => {
+    document.querySelectorAll(".preview-tab[data-view]").forEach(btn => {
       btn.addEventListener("click", () => {
-        currentShot = btn.getAttribute("data-shot");
-        document.querySelectorAll(".shot-tab[data-shot]").forEach(b => b.classList.remove("is-active"));
+        currentView = btn.getAttribute("data-view");
+        document.querySelectorAll(".preview-tab[data-view]").forEach(b => b.classList.remove("is-active"));
         btn.classList.add("is-active");
-        renderShot();
+        renderAppPreview();
       });
     });
 
-    const stage = document.getElementById("shot-stage");
-    const lightbox = document.getElementById("lightbox");
-    if (stage && lightbox) {
-      stage.addEventListener("click", () => lightbox.classList.add("is-open"));
-      lightbox.addEventListener("click", () => lightbox.classList.remove("is-open"));
-      document.addEventListener("keydown", e => {
-        if (e.key === "Escape") lightbox.classList.remove("is-open");
-      });
-    }
+    document.getElementById("sb-btn-top")?.addEventListener("click", () => {
+      currentView = "top";
+      document.querySelectorAll(".preview-tab[data-view]").forEach(b => b.classList.toggle("is-active", b.getAttribute("data-view") === "top"));
+      renderAppPreview();
+    });
+    document.getElementById("sb-btn-total")?.addEventListener("click", () => {
+      currentView = "list";
+      document.querySelectorAll(".preview-tab[data-view]").forEach(b => b.classList.toggle("is-active", b.getAttribute("data-view") === "list"));
+      renderAppPreview();
+    });
+
+    document.getElementById("btn-toggle-theme")?.addEventListener("click", () => {
+      isDark = !isDark;
+      renderAppPreview();
+    });
 
     document.querySelectorAll(".copy-btn[data-copy-target]").forEach(btn => {
       btn.addEventListener("click", async () => {

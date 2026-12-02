@@ -44,15 +44,15 @@
 </header>
 
 <main id="top" class="wrap">
-  <!-- Hero Banner (MLI Card Style) + Real Screenshot Showcase -->
+  <!-- Hero Banner + Faithful Interactive MLI Preview (Dummy Data) -->
   <section class="hero">
     <div class="hero-banner">
       <div>
-        <div class="hero-meta-pill" data-i18n="hero_badge">v1.6.2 • macOS 14.0+ • Apple Silicon • MIT Open Source</div>
         <h1 data-i18n="hero_h1">Audit &amp; triage legacy Intel-only apps, daemons, and leftovers on Apple Silicon.</h1>
         <p class="hero-lead" data-i18n="hero_lead">
           100% native Swift macOS app with zero Python or Xcode CLT dependency. Inspects Intel-only binaries, LaunchAgents/Daemons, KEXTs, /usr/local tools, and orphaned files—then generates a reviewable Trash-move script (.txt).
         </p>
+        <div class="hero-meta-pill" data-i18n="hero_badge">v1.6.2 • macOS 14.0+ • Apple Silicon • MIT Open Source</div>
         <div class="hero-submeta">
           <span data-i18n="hero_meta_1">Zero Python / Xcode CLT</span>
           <span>•</span>
@@ -71,17 +71,79 @@
       </div>
     </div>
 
-    <div class="shot-card">
-      <div class="shot-tabs">
-        <div class="shot-tab-group" role="tablist">
-          <button type="button" class="shot-tab is-active" data-shot="top" data-i18n="tab_top">Top Menu</button>
-          <button type="button" class="shot-tab" data-shot="list" data-i18n="tab_list">Triage &amp; Detail View</button>
-          <button type="button" class="shot-tab" data-shot="dark" data-i18n="tab_dark">Light Mode</button>
+    <div class="preview-shell">
+      <div class="preview-bar">
+        <div class="preview-tabs" role="tablist">
+          <button type="button" class="preview-tab is-active" data-view="top" data-i18n="tab_top">Top Menu</button>
+          <button type="button" class="preview-tab" data-view="list" data-i18n="tab_list">Triage &amp; Detail View</button>
+          <button type="button" class="preview-tab" id="btn-toggle-theme">Dark Appearance</button>
         </div>
-        <span class="shot-hint" data-i18n="shot_hint">Click screenshot to enlarge</span>
+        <span class="preview-note" data-i18n="preview_note">* Interactive UI preview using sample dummy items</span>
       </div>
-      <div class="shot-stage" id="shot-stage">
-        <img id="active-shot" src="assets/screenshots/screen-top-ja-light.jpg" alt="Mac Legacy Inspector Screenshot">
+
+      <div class="mli-win" id="mli-win" aria-label="MLI Interactive Preview">
+        <div class="mli-toolbar">
+          <div class="mli-tb-left">
+            <div class="tl-dots" aria-hidden="true">
+              <span class="tl-r"></span><span class="tl-y"></span><span class="tl-g"></span>
+            </div>
+            <div>
+              <span class="mli-tb-title">Mac Legacy Inspector (MLI)</span>
+              <span class="mli-tb-ver">v1.6.2</span>
+            </div>
+          </div>
+          <div class="mli-tb-right">
+            <span class="mli-switch">
+              <span id="tb-intel-lbl">Intel Only</span>
+              <span class="mli-switch-track" aria-hidden="true"></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="mli-body">
+          <div class="mli-sidebar">
+            <button type="button" class="mli-sb-btn is-active" id="sb-btn-top">
+              <span class="mli-sb-lbl"><span class="sb-dot c-blue"></span><span id="sb-lbl-top">Top Menu</span></span>
+            </button>
+            <div class="mli-sb-sec" id="sb-sec-1">Scan Results</div>
+            <button type="button" class="mli-sb-btn" id="sb-btn-total">
+              <span class="mli-sb-lbl"><span class="sb-dot c-indigo"></span><span id="sb-lbl-total">Total (MLI + SysRep…)</span></span>
+              <span class="mli-sb-cnt">84</span>
+            </button>
+            <div class="mli-sb-btn">
+              <span class="mli-sb-lbl"><span class="sb-dot c-blue"></span><span id="sb-lbl-mli">MLI Scan Results</span></span>
+              <span class="mli-sb-cnt">76</span>
+            </div>
+            <div class="mli-sb-btn">
+              <span class="mli-sb-lbl"><span class="sb-dot c-teal"></span><span id="sb-lbl-sr">System Report</span></span>
+              <span class="mli-sb-cnt">27</span>
+            </div>
+            <div class="mli-sb-sec" id="sb-sec-2">Assessment</div>
+            <div class="mli-sb-btn">
+              <span class="mli-sb-lbl"><span class="sb-dot c-red"></span><span id="sb-lbl-delcand">Delete Candidates</span></span>
+              <span class="mli-sb-cnt">10</span>
+            </div>
+            <div class="mli-sb-btn">
+              <span class="mli-sb-lbl"><span class="sb-dot c-orange"></span><span id="sb-lbl-review">Needs Review</span></span>
+              <span class="mli-sb-cnt">44</span>
+            </div>
+            <div class="mli-sb-btn">
+              <span class="mli-sb-lbl"><span class="sb-dot c-blue"></span><span id="sb-lbl-caution">Caution (Active)</span></span>
+              <span class="mli-sb-cnt">22</span>
+            </div>
+            <div class="mli-sb-sec" id="sb-sec-3">Your Triage</div>
+            <div class="mli-sb-btn">
+              <span class="mli-sb-lbl"><span class="sb-dot c-red"></span><span id="sb-lbl-del">Delete</span></span>
+              <span class="mli-sb-cnt">2</span>
+            </div>
+            <div class="mli-sb-btn">
+              <span class="mli-sb-lbl"><span class="sb-dot c-green"></span><span id="sb-lbl-keep">Keep</span></span>
+              <span class="mli-sb-cnt">1</span>
+            </div>
+          </div>
+
+          <div id="mli-main-pane"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -246,10 +308,6 @@ rm -rf "$HOME/Library/Saved Application State/com.iorisoft.mac-legacy-inspector.
     </div>
   </section>
 </main>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot Preview">
-  <img id="lightbox-img" src="assets/screenshots/screen-top-ja-light.jpg" alt="">
-</div>
 
 <footer class="footer">
   <div class="wrap footer-inner">
