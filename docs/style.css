@@ -105,6 +105,7 @@ code {
 }
 
 .hero h1 { font-size: clamp(1.55rem, 2.8vw, 2.2rem); font-weight: 800; line-height: 1.26; letter-spacing: -0.02em; margin: 0 0 10px; }
+.nw { display: inline-block; white-space: nowrap; }
 .hero-lead { font-size: 0.95rem; color: var(--text-muted); margin: 0 0 12px; max-width: 680px; }
 .hero-submeta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--text-subtle); }
 .hero-cta-col { display: flex; flex-direction: column; gap: 10px; min-width: 220px; }
