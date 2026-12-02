@@ -85,7 +85,7 @@
       hero_badge: "v1.6.2 • macOS 14.0+ • Apple Silicon • MIT オープンソース",
       hero_h1_a: "Apple Silicon Mac の古い Intel 専用アプリを",
       hero_h1_b: "棚卸し・仕分け",
-      hero_lead: "Intel専用アプリや、常駐設定、古いシステム拡張、カーネル拡張など、8項目に関してファイルを洗い出し、ストレージから不要なファイルをなくすお手伝いをするツールです。システムレポートの指摘とこのツール独自（Mach-O：Mach Object）解析により、不要項目を一覧化し、ユーザー確認用のゴミ箱移動スクリプト (.txt) を作成します。",
+      hero_lead: "Intel専用アプリや、常駐設定、古いシステム拡張、カーネル拡張など、8項目に関してファイルを洗い出し、ストレージから不要なファイルをなくすお手伝いをするツールです。システムレポートの指摘とこのツール独自（Mach-O：Mach Object）解析により、不要項目を一覧化し、ゴミ箱に移動するスクリプト (.txt) を作成します。",
       btn_download_dmg: "DMG をダウンロード (v1.6.2)",
       btn_github: "GitHub で見る",
       hero_meta_1: "Python / Xcode CLT 不要",
