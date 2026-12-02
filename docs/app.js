@@ -430,5 +430,93 @@
     });
 
     applyLang(detectLang());
+
+    // Interactive spin for the cloud mascot (drag in circles or click to spin!)
+    const cloud = document.getElementById("mascot-cloud");
+    if (cloud) {
+      let angle = 0;
+      let velocity = 0;
+      let dragging = false;
+      let lastPointerAngle = 0;
+      let totalMoved = 0;
+      let rafId = null;
+
+      function getPointerAngle(e) {
+        const r = cloud.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        return Math.atan2(e.clientY - cy, e.clientX - cx) * (180 / Math.PI);
+      }
+
+      function normalizeDelta(d) {
+        while (d > 180) d -= 360;
+        while (d < -180) d += 360;
+        return d;
+      }
+
+      function tick() {
+        if (!dragging) {
+          angle += velocity;
+          velocity *= 0.94;
+          if (Math.abs(velocity) < 0.08) {
+            velocity = 0;
+            // Gently settle back near upright (nearest multiple of 360)
+            const target = Math.round(angle / 360) * 360;
+            const diff = target - angle;
+            if (Math.abs(diff) > 0.3) {
+              angle += diff * 0.1;
+              cloud.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+              rafId = requestAnimationFrame(tick);
+              return;
+            } else {
+              angle = target;
+              cloud.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+              rafId = null;
+              return;
+            }
+          }
+        }
+        cloud.style.transform = `rotate(${angle.toFixed(2)}deg)${dragging ? " scale(1.05)" : ""}`;
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function startLoop() {
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      }
+
+      cloud.addEventListener("pointerdown", e => {
+        dragging = true;
+        totalMoved = 0;
+        velocity = 0;
+        lastPointerAngle = getPointerAngle(e);
+        cloud.classList.add("is-dragging");
+        cloud.setPointerCapture(e.pointerId);
+        startLoop();
+      });
+
+      cloud.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        const cur = getPointerAngle(e);
+        const delta = normalizeDelta(cur - lastPointerAngle);
+        lastPointerAngle = cur;
+        angle += delta;
+        velocity = delta;
+        totalMoved += Math.abs(delta);
+      });
+
+      function endDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        cloud.classList.remove("is-dragging");
+        if (totalMoved < 6) {
+          // Playful spin on a simple click/tap
+          velocity = 22;
+        }
+        startLoop();
+      }
+
+      cloud.addEventListener("pointerup", endDrag);
+      cloud.addEventListener("pointercancel", endDrag);
+    }
   });
 })();
