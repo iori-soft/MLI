@@ -7,7 +7,7 @@
       nav_disclaimer: "Disclaimer",
       nav_download: "Download",
       hero_badge: "v1.6.2 • macOS 14.0+ • Apple Silicon • MIT Open Source",
-      hero_h1_a: "Audit & triage legacy Intel-only apps",
+      hero_h1_a: "Audit & triage legacy Intel-only apps ",
       hero_h1_b: "on Apple Silicon",
       hero_lead: "A tool that helps you identify unnecessary files across 8 categories—including Intel-only apps, launch agents/daemons, legacy system extensions, and kernel extensions—by combining macOS System Report findings with direct Mach-O (Mach Object) binary inspection, and generates a reviewable Trash-move script (.txt).",
       btn_download_dmg: "Download DMG",

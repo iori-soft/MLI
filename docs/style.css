@@ -108,7 +108,22 @@ code {
 .nw { display: inline-block; white-space: nowrap; }
 .hero-lead { font-size: 0.95rem; color: var(--text-muted); margin: 0 0 12px; max-width: 680px; }
 .hero-submeta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--text-subtle); }
-.hero-cta-col { display: flex; flex-direction: column; gap: 10px; min-width: 198px; }
+.hero-cta-col { display: flex; flex-direction: column; gap: 10px; min-width: 198px; align-items: stretch; }
+.mascot-float {
+  width: 118px;
+  height: auto;
+  margin: 0 auto 2px;
+  animation: floatCloud 3.6s ease-in-out infinite;
+  user-select: none;
+  pointer-events: none;
+}
+@keyframes floatCloud {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-float { animation: none; }
+}
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
