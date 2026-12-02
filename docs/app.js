@@ -431,7 +431,7 @@
 
     applyLang(detectLang());
 
-    // Interactive 2D spring-drag + spin for the cloud mascot!
+    // Gentle, dreamy 2D float-drag physics for the cloud mascot
     const cloud = document.getElementById("mascot-cloud");
     if (cloud) {
       let x = 0, y = 0;
@@ -445,42 +445,34 @@
 
       function tick() {
         if (!dragging) {
-          // Spring physics back to (0, 0) + nearest upright 360deg
-          const k = 0.14;
-          const damp = 0.82;
+          // Soft, slow, floaty drift back to home (0, 0, 0deg)
+          const k = 0.022;
+          const damp = 0.90;
           vx = (vx - x * k) * damp;
           vy = (vy - y * k) * damp;
           x += vx;
           y += vy;
 
+          va = (va - angle * 0.03) * 0.88;
           angle += va;
-          va *= 0.92;
-          const targetAngle = Math.round(angle / 360) * 360;
-          const aDiff = targetAngle - angle;
-          if (Math.abs(va) < 1.2) {
-            va += aDiff * 0.08;
-            va *= 0.84;
-          }
 
           const settled =
             Math.abs(x) < 0.15 && Math.abs(y) < 0.15 &&
-            Math.abs(vx) < 0.15 && Math.abs(vy) < 0.15 &&
-            Math.abs(aDiff) < 0.3 && Math.abs(va) < 0.15;
+            Math.abs(vx) < 0.08 && Math.abs(vy) < 0.08 &&
+            Math.abs(angle) < 0.15 && Math.abs(va) < 0.08;
 
           if (settled) {
             x = 0; y = 0; vx = 0; vy = 0;
-            angle = targetAngle; va = 0;
-            cloud.style.transform = `translate3d(0px, 0px, 0) rotate(${angle}deg)`;
+            angle = 0; va = 0;
+            cloud.style.transform = "translate3d(0px, 0px, 0) rotate(0deg)";
             rafId = null;
             return;
           }
         }
 
-        const speed = Math.min(24, Math.hypot(vx, vy));
-        const scaleX = dragging ? 1.05 : 1 + speed * 0.004;
-        const scaleY = dragging ? 1.05 : 1 - speed * 0.003;
+        const scale = dragging ? 1.04 : 1.0;
         cloud.style.transform =
-          `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg) scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`;
+          `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg) scale(${scale})`;
         rafId = requestAnimationFrame(tick);
       }
 
@@ -509,19 +501,19 @@
         lastClientY = e.clientY;
         totalDist += Math.hypot(dx, dy);
 
-        // Soft rubber-band clamp so it can swing freely up/down/left/right
+        // Soft range so it floats freely up/down/left/right
         const rawX = e.clientX - startClientX;
         const rawY = e.clientY - startClientY;
         const maxRange = 95;
         x = Math.max(-maxRange, Math.min(maxRange, rawX));
         y = Math.max(-maxRange, Math.min(maxRange, rawY));
 
-        // Follow motion with lively tilt & swirl rotation
-        vx = dx * 0.7;
-        vy = dy * 0.7;
-        const swirl = (dx * 0.85) + (dy * (x >= 0 ? 0.35 : -0.35));
-        angle += swirl;
-        va = swirl * 0.65;
+        // Gentle velocity + subtle tilt only (no wild spinning)
+        vx = dx * 0.28;
+        vy = dy * 0.28;
+        const targetTilt = Math.max(-18, Math.min(18, dx * 1.1 + x * 0.08));
+        angle += (targetTilt - angle) * 0.22;
+        va = 0;
       });
 
       function endDrag() {
@@ -529,9 +521,9 @@
         dragging = false;
         cloud.classList.remove("is-dragging");
         if (totalDist < 6) {
-          // Cheerful bounce + 360 spin on a simple click/tap
-          vy = -12;
-          va = 22;
+          // Soft little upward float + gentle wobble on click
+          vy = -4.2;
+          va = 2.6;
         }
         startLoop();
       }
