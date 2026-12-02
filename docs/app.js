@@ -16,7 +16,8 @@
     en: {
       page_title: "Mac Legacy Inspector (MLI) — Audit Legacy Intel Apps & Leftovers on Apple Silicon",
       nav_features: "Features",
-      nav_workflow: "How It Works & Disclaimer",
+      nav_workflow: "How It Works",
+      nav_disclaimer: "Disclaimer",
       nav_download: "Download",
       hero_badge: "v1.6.2 • macOS 14.0+ • Apple Silicon • MIT Open Source",
       hero_h1: "Audit & triage legacy Intel-only apps, daemons, and leftovers on Apple Silicon.",
@@ -87,7 +88,8 @@
     ja: {
       page_title: "Mac Legacy Inspector (MLI) — Apple Silicon Mac の古い Intel アプリ・残骸を可視化",
       nav_features: "調査対象",
-      nav_workflow: "仕組みと免責事項",
+      nav_workflow: "仕組み",
+      nav_disclaimer: "免責事項",
       nav_download: "ダウンロード",
       hero_badge: "v1.6.2 • macOS 14.0+ • Apple Silicon • MIT オープンソース",
       hero_h1: "Apple Silicon Mac に残っている古い Intel 専用アプリや常駐設定、残骸ファイルを棚卸し・仕分け。",
