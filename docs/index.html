@@ -6,7 +6,7 @@
   <title>Mac Legacy Inspector (MLI) — Audit Legacy Intel Apps &amp; Leftovers on Apple Silicon</title>
   <meta name="description" content="100% native Swift macOS 14+ tool to audit and triage legacy Intel-only apps, LaunchAgents/Daemons, KEXTs, /usr/local tools, and leftovers on Apple Silicon Macs.">
   <meta property="og:title" content="Mac Legacy Inspector (MLI)">
-  <meta property="og:description" content="Audit &amp; triage legacy Intel-only apps, daemons, KEXTs, and leftovers on Apple Silicon Macs safely. 100% Native Swift, MIT License.">
+  <meta property="og:description" content="Audit &amp; triage legacy Intel-only apps, daemons, KEXTs, and leftovers on Apple Silicon Macs. 100% Native Swift, MIT License.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://iori-soft.github.io/MLI/">
   <meta property="og:image" content="https://iori-soft.github.io/MLI/assets/ogp.png">
@@ -35,9 +35,8 @@
     </a>
     <nav class="topnav" aria-label="Primary">
       <a class="nav-link" href="#features" data-i18n="nav_features">Features</a>
-      <a class="nav-link" href="#workflow" data-i18n="nav_workflow">Safety</a>
+      <a class="nav-link" href="#workflow" data-i18n="nav_workflow">How It Works &amp; Disclaimer</a>
       <a class="nav-link" href="#download" data-i18n="nav_download">Download</a>
-      <a class="nav-link" href="#uninstall" data-i18n="nav_uninstall">Uninstall</a>
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" class="lang-btn" data-lang="en">EN</button>
         <button type="button" class="lang-btn" data-lang="ja">日本語</button>
@@ -49,7 +48,6 @@
 <main id="top">
   <!-- Hero -->
   <section class="hero">
-    <div class="hero-grid-bg" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <div>
         <div class="hero-badge">
@@ -61,7 +59,7 @@
           <span class="accent" data-i18n="hero_h1_2">and leftover on your Mac.</span>
         </h1>
         <p class="hero-lead" data-i18n="hero_lead">
-          Mac Legacy Inspector (MLI) is a 100% native Swift macOS app that audits Intel-only binaries, LaunchAgents/Daemons, KEXTs, /usr/local tools, and orphaned files—without ever deleting anything automatically.
+          Mac Legacy Inspector (MLI) is a 100% native Swift macOS app that audits Intel-only binaries, LaunchAgents/Daemons, KEXTs, /usr/local tools, and orphaned files. MLI never deletes files directly—it generates a reviewable Trash-move script (.txt) for you to check and run.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://github.com/iori-soft/MLI/releases/download/v1.6.2/Mac-Legacy-Inspector-v1.6.2.dmg">
@@ -80,21 +78,24 @@
         </div>
       </div>
 
-      <!-- Interactive App Preview -->
-      <div class="mockup-wrap">
-        <div class="mockup-glow" aria-hidden="true"></div>
+      <!-- Light-Mode macOS App Preview -->
+      <div>
         <div class="mac-window" aria-label="MLI Interface Preview">
-          <div class="mac-titlebar">
-            <div class="traffic-lights" aria-hidden="true">
-              <span class="tl-red"></span>
-              <span class="tl-yellow"></span>
-              <span class="tl-green"></span>
+          <div class="mac-toolbar">
+            <div class="mac-toolbar-left">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="tl-red"></span>
+                <span class="tl-yellow"></span>
+                <span class="tl-green"></span>
+              </div>
+              <span class="mac-app-title">Mac Legacy Inspector (MLI) <span class="mac-app-ver">v1.6.2</span></span>
             </div>
-            <div class="mac-title">
-              <img src="assets/favicon-64.png" alt="" width="18" height="18">
-              <span>Mac Legacy Inspector (MLI) v1.6.2</span>
+            <div class="mac-toolbar-right">
+              <span class="mac-toggle">
+                <span data-i18n="mock_pill">Intel Only</span>
+                <span class="mac-toggle-dot" aria-hidden="true"></span>
+              </span>
             </div>
-            <span class="mac-pill" data-i18n="mock_pill">Intel Only</span>
           </div>
           <div class="mac-body">
             <div class="mac-sidebar">
@@ -112,13 +113,23 @@
                 <span class="sb-count">2</span>
               </button>
             </div>
-            <div class="mac-list" id="mock-rows"></div>
+            <div class="mac-content">
+              <div class="mac-list-bar">
+                <span>macOS 14.0+ Native UI</span>
+                <div class="mac-list-btns">
+                  <span class="mac-mini-btn" data-i18n="mock_sel_all">Select All (Del)</span>
+                  <span class="mac-mini-btn" data-i18n="mock_clear">Clear All</span>
+                </div>
+              </div>
+              <div class="mac-list" id="mock-rows"></div>
+            </div>
           </div>
           <div class="mac-footer">
-            <span data-i18n="mock_footer">Read-only audit • Export safe Trash-move script (.txt)</span>
+            <span data-i18n="mock_footer">Read-only scan • Export Trash-move script (.txt)</span>
             <strong>100% Swift</strong>
           </div>
         </div>
+        <p class="mock-caption" data-i18n="mock_caption">* Sample UI illustration (light mode) using dummy items.</p>
       </div>
     </div>
   </section>
@@ -127,7 +138,7 @@
   <section id="features" class="section">
     <div class="wrap">
       <p class="eyebrow" data-i18n="eyebrow_why">Key Capabilities</p>
-      <h2 data-i18n="why_title">Built for safe, thorough Apple Silicon cleanup.</h2>
+      <h2 data-i18n="why_title">Audit legacy Intel remnants on Apple Silicon.</h2>
       <p class="section-lead" data-i18n="why_lead">
         Migrating from Intel Macs leaves behind hidden daemons, KEXTs, plug-ins, and old Intel binaries. MLI inspects them all in seconds.
       </p>
@@ -140,12 +151,12 @@
         <article class="card">
           <div class="card-icon" aria-hidden="true">🔍</div>
           <h3 data-i18n="feat_2_t">System Report Cross-Check</h3>
-          <p data-i18n="feat_2_p">Compares direct filesystem scans against system_profiler SPApplicationsDataType so even deeply nested Intel apps never slip through.</p>
+          <p data-i18n="feat_2_p">Compares direct filesystem scans against system_profiler SPApplicationsDataType so deeply nested Intel/32-bit apps are not missed.</p>
         </article>
         <article class="card">
-          <div class="card-icon" aria-hidden="true">🛡️</div>
-          <h3 data-i18n="feat_3_t">Zero Risk Inside the App</h3>
-          <p data-i18n="feat_3_p">MLI never modifies or deletes your files. Triage items with 1-click Delete / Keep toggles, then review and run the exported Trash-move script.</p>
+          <div class="card-icon" aria-hidden="true">📄</div>
+          <h3 data-i18n="feat_3_t">No Direct File Deletion</h3>
+          <p data-i18n="feat_3_p">MLI never modifies or deletes your files. It only generates a reviewable Trash-move script (.txt) that you inspect and decide whether to run.</p>
         </article>
       </div>
     </div>
@@ -157,7 +168,7 @@
       <p class="eyebrow" data-i18n="eyebrow_scan">8 Scan Categories</p>
       <h2 data-i18n="scan_title">Deep coverage across macOS.</h2>
       <p class="section-lead" data-i18n="scan_lead">
-        Checks runtime status (ps, launchctl, kextstat, systemextensionsctl) and code signatures so active components are always flagged as Caution.
+        Checks runtime status (ps, launchctl, kextstat, systemextensionsctl) and code signatures so active components are flagged as Caution.
       </p>
       <div class="grid-4">
         <div class="scan-tile">
@@ -196,30 +207,37 @@
     </div>
   </section>
 
-  <!-- Safety-First Workflow -->
-  <section id="workflow" class="section section-dark">
+  <!-- How It Works & Disclaimer (Light Tinted Section) -->
+  <section id="workflow" class="section section-tint">
     <div class="wrap">
-      <p class="eyebrow" data-i18n="eyebrow_wf">Safety-First Workflow</p>
-      <h2 data-i18n="wf_title">Three steps. Reversible at every stage.</h2>
+      <p class="eyebrow" data-i18n="eyebrow_wf">How It Works &amp; Responsibility</p>
+      <h2 data-i18n="wf_title">MLI does not delete files. Script execution is the user's responsibility.</h2>
       <p class="section-lead" data-i18n="wf_lead">
-        No blind one-click deletion. You stay in complete control from scan to Finder Trash.
+        MLI strictly separates inspection/script generation from actual file operations.
       </p>
       <div class="grid-3">
-        <article class="card-dark">
+        <article class="card">
           <div class="step-num">1</div>
-          <h3 data-i18n="wf_1_t">Scan (Read-Only)</h3>
-          <p data-i18n="wf_1_p">MLI scans your Mac in seconds and classifies items into Caution (Active), Delete Candidates, and Needs Review.</p>
+          <h3 data-i18n="wf_1_t">MLI Never Deletes Files</h3>
+          <p data-i18n="wf_1_p">Scanning and triaging inside MLI are strictly read-only. MLI never moves, modifies, or deletes any target file on your Mac.</p>
         </article>
-        <article class="card-dark">
+        <article class="card">
           <div class="step-num">2</div>
-          <h3 data-i18n="wf_2_t">Triage with 1 Click</h3>
-          <p data-i18n="wf_2_p">Cycle each row between Delete, Keep, and Unset. Active items are protected, and Keep items are immune to Select All.</p>
+          <h3 data-i18n="wf_2_t">MLI Generates a Trash-Move Script (.txt)</h3>
+          <p data-i18n="wf_2_p">Based on your triage, MLI outputs a plain-text bash script with a 1-line exit 1 lock, unique mktemp Trash folder, manifest.txt map, and same-volume guard.</p>
         </article>
-        <article class="card-dark">
+        <article class="card">
           <div class="step-num">3</div>
-          <h3 data-i18n="wf_3_t">Safe Trash-Move Script</h3>
-          <p data-i18n="wf_3_p">Exports a .txt bash script with a 1-line exit 1 safety lock, unique mktemp Trash batch folder, manifest.txt restore map, and same-volume guard.</p>
+          <h3 data-i18n="wf_3_t">Execution &amp; File Movement Are Your Responsibility</h3>
+          <p data-i18n="wf_3_p">Reviewing target paths, removing the lock line, running the script, and moving or deleting files are performed solely at the user's discretion and responsibility.</p>
         </article>
+      </div>
+
+      <div class="disclaimer-box" role="note">
+        <div class="disclaimer-title" data-i18n="disclaimer_title">Disclaimer</div>
+        <p data-i18n="disclaimer_body">
+          IORI SOFT assumes no liability whatsoever for any data loss, app malfunction, system issue, or other damages arising from the use of MLI or any script generated by MLI. Always inspect every target path in the script yourself and take appropriate backups before execution.
+        </p>
       </div>
     </div>
   </section>
@@ -238,8 +256,8 @@
           <p data-i18n="dl_card_1_p">Choose DMG for drag-and-drop installation into /Applications, or ZIP for quick extraction.</p>
           <div class="dl-card-actions">
             <a class="btn btn-primary" href="https://github.com/iori-soft/MLI/releases/download/v1.6.2/Mac-Legacy-Inspector-v1.6.2.dmg">DMG (v1.6.2)</a>
-            <a class="btn btn-light" href="https://github.com/iori-soft/MLI/releases/download/v1.6.2/Mac-Legacy-Inspector-v1.6.2.zip">ZIP (v1.6.2)</a>
-            <a class="btn btn-light" href="https://github.com/iori-soft/MLI/releases/tag/v1.6.2" target="_blank" rel="noopener">Release Notes</a>
+            <a class="btn btn-secondary" href="https://github.com/iori-soft/MLI/releases/download/v1.6.2/Mac-Legacy-Inspector-v1.6.2.zip">ZIP (v1.6.2)</a>
+            <a class="btn btn-secondary" href="https://github.com/iori-soft/MLI/releases/tag/v1.6.2" target="_blank" rel="noopener">Release Notes</a>
           </div>
           <div class="code-box">
             <div class="code-head">
@@ -268,7 +286,7 @@
       <p class="eyebrow" data-i18n="eyebrow_data">Data Storage &amp; Uninstall</p>
       <h2 data-i18n="data_title">Transparent storage. Clean uninstall.</h2>
       <p class="section-lead" data-i18n="data_lead">
-        MLI keeps all of its own data in standard macOS user locations and never scatters background daemons.
+        MLI keeps all of its own data in standard macOS user locations and never registers background daemons.
       </p>
       <div class="grid-2">
         <div class="card">
@@ -306,25 +324,6 @@ rm -rf "$HOME/Library/Saved Application State/com.iorisoft.mac-legacy-inspector.
     </div>
   </section>
 
-  <!-- Roadmap -->
-  <section class="section">
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="eyebrow_rm">Roadmap</p>
-      <h2 data-i18n="rm_title">Two clear editions.</h2>
-      <div class="grid-2" style="margin-top: 24px;">
-        <div class="card">
-          <span class="roadmap-badge rb-current" data-i18n="rm_1_badge">Available Now — v1.6.2</span>
-          <h3 data-i18n="rm_1_t">MLI (Mac Legacy Inspector)</h3>
-          <p data-i18n="rm_1_p">Read-only inspection, triage, System Report comparison, and safe Trash-move script export (this repository).</p>
-        </div>
-        <div class="card">
-          <span class="roadmap-badge rb-next" data-i18n="rm_2_badge">Planned — v2.0.0+</span>
-          <h3 data-i18n="rm_2_t">MLIC (Mac Legacy Inspector and Cleaner)</h3>
-          <p data-i18n="rm_2_p">A separate future project adding built-in quarantine and guided in-app cleaning workflows.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="footer">

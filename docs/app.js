@@ -3,13 +3,12 @@
     en: {
       page_title: "Mac Legacy Inspector (MLI) — Audit Legacy Intel Apps & Leftovers on Apple Silicon",
       nav_features: "Features",
-      nav_workflow: "Safety",
+      nav_workflow: "How It Works & Disclaimer",
       nav_download: "Download",
-      nav_uninstall: "Uninstall",
       hero_badge: "v1.6.2 • macOS 14.0+ • Apple Silicon • MIT Open Source",
       hero_h1_1: "See every legacy Intel app",
       hero_h1_2: "and leftover on your Mac.",
-      hero_lead: "Mac Legacy Inspector (MLI) is a 100% native Swift macOS app that audits Intel-only binaries, LaunchAgents/Daemons, KEXTs, /usr/local tools, and orphaned files—without ever deleting anything automatically.",
+      hero_lead: "Mac Legacy Inspector (MLI) is a 100% native Swift macOS app that audits Intel-only binaries, LaunchAgents/Daemons, KEXTs, /usr/local tools, and orphaned files. MLI never deletes files directly—it generates a reviewable Trash-move script (.txt) for you to check and run.",
       btn_download_dmg: "Download DMG (v1.6.2)",
       btn_github: "View on GitHub",
       hero_meta_1: "Zero Python / Xcode CLT required",
@@ -19,19 +18,22 @@
       mock_sb_1: "Delete Candidates",
       mock_sb_2: "Caution (Active)",
       mock_sb_3: "System Report Only",
-      mock_footer: "Read-only audit • Export safe Trash-move script (.txt)",
+      mock_sel_all: "Select All (Del)",
+      mock_clear: "Clear All",
+      mock_footer: "Read-only scan • Export Trash-move script (.txt)",
+      mock_caption: "* Sample UI illustration (light mode) using dummy items.",
       eyebrow_why: "Key Capabilities",
-      why_title: "Built for safe, thorough Apple Silicon cleanup.",
+      why_title: "Audit legacy Intel remnants on Apple Silicon.",
       why_lead: "Migrating from Intel Macs leaves behind hidden daemons, KEXTs, plug-ins, and old Intel binaries. MLI inspects them all in seconds.",
       feat_1_t: "100% Native Swift Engine",
       feat_1_p: "Reads Mach-O & FAT headers directly in Swift. Runs cleanly on a fresh macOS install with zero Python or Xcode Command Line Tools.",
       feat_2_t: "System Report Cross-Check",
-      feat_2_p: "Compares direct filesystem scans against system_profiler SPApplicationsDataType so even deeply nested Intel apps never slip through.",
-      feat_3_t: "Zero Risk Inside the App",
-      feat_3_p: "MLI never modifies or deletes your files. Triage items with 1-click Delete / Keep toggles, then review and run the exported Trash-move script.",
+      feat_2_p: "Compares direct filesystem scans against system_profiler SPApplicationsDataType so deeply nested Intel/32-bit apps are not missed.",
+      feat_3_t: "No Direct File Deletion",
+      feat_3_p: "MLI never modifies or deletes your files. It only generates a reviewable Trash-move script (.txt) that you inspect and decide whether to run.",
       eyebrow_scan: "8 Scan Categories",
       scan_title: "Deep coverage across macOS.",
-      scan_lead: "Checks runtime status (ps, launchctl, kextstat, systemextensionsctl) and code signatures so active components are always flagged as Caution.",
+      scan_lead: "Checks runtime status (ps, launchctl, kextstat, systemextensionsctl) and code signatures so active components are flagged as Caution.",
       st_1_t: "Applications",
       st_1_p: "/Applications & ~/Applications Intel-only / 32-bit binaries and stale apps.",
       st_2_t: "LaunchAgents & Daemons",
@@ -48,15 +50,17 @@
       st_7_p: "Orphaned support folders whose parent app is no longer installed.",
       st_8_t: "Package Receipts",
       st_8_p: "Third-party installer history via pkgutil cross-referenced with scan items.",
-      eyebrow_wf: "Safety-First Workflow",
-      wf_title: "Three steps. Reversible at every stage.",
-      wf_lead: "No blind one-click deletion. You stay in complete control from scan to Finder Trash.",
-      wf_1_t: "Scan (Read-Only)",
-      wf_1_p: "MLI scans your Mac in seconds and classifies items into Caution (Active), Delete Candidates, and Needs Review.",
-      wf_2_t: "Triage with 1 Click",
-      wf_2_p: "Cycle each row between Delete, Keep, and Unset. Active items are protected, and Keep items are immune to Select All.",
-      wf_3_t: "Safe Trash-Move Script",
-      wf_3_p: "Exports a .txt bash script with a 1-line exit 1 safety lock, unique mktemp Trash batch folder, manifest.txt restore map, and same-volume guard.",
+      eyebrow_wf: "How It Works & Responsibility",
+      wf_title: "MLI does not delete files. Script execution is the user's responsibility.",
+      wf_lead: "MLI strictly separates inspection/script generation from actual file operations.",
+      wf_1_t: "MLI Never Deletes Files",
+      wf_1_p: "Scanning and triaging inside MLI are strictly read-only. MLI never moves, modifies, or deletes any target file on your Mac.",
+      wf_2_t: "MLI Generates a Trash-Move Script (.txt)",
+      wf_2_p: "Based on your triage, MLI outputs a plain-text bash script with a 1-line exit 1 lock, unique mktemp Trash folder, manifest.txt map, and same-volume guard.",
+      wf_3_t: "Execution & File Movement Are Your Responsibility",
+      wf_3_p: "Reviewing target paths, removing the lock line, running the script, and moving or deleting files are performed solely at the user's discretion and responsibility.",
+      disclaimer_title: "Disclaimer",
+      disclaimer_body: "IORI SOFT assumes no liability whatsoever for any data loss, app malfunction, system issue, or other damages arising from the use of MLI or any script generated by MLI. Always inspect every target path in the script yourself and take appropriate backups before execution.",
       eyebrow_dl: "Download & Install",
       dl_title: "Get Mac Legacy Inspector v1.6.2",
       dl_lead: "Free & open source under the MIT License. Requires Apple Silicon Mac running macOS 14.0 (Sonoma) or later.",
@@ -69,7 +73,7 @@
       dl_card_2_li4: "Verify integrity anytime with SHA256SUMS.txt.",
       eyebrow_data: "Data Storage & Uninstall",
       data_title: "Transparent storage. Clean uninstall.",
-      data_lead: "MLI keeps all of its own data in standard macOS user locations and never scatters background daemons.",
+      data_lead: "MLI keeps all of its own data in standard macOS user locations and never registers background daemons.",
       data_card_1_t: "Where MLI Stores Data",
       data_li_1: "Triage decisions, scan cache & logs: ~/Library/Application Support/Mac Legacy Inspector/",
       data_li_2: "App preferences (language & window): ~/Library/Preferences/com.iorisoft.mac-legacy-inspector.plist",
@@ -84,22 +88,21 @@
       rm_title: "Two clear editions.",
       rm_1_badge: "Available Now — v1.6.2",
       rm_1_t: "MLI (Mac Legacy Inspector)",
-      rm_1_p: "Read-only inspection, triage, System Report comparison, and safe Trash-move script export (this repository).",
+      rm_1_p: "Read-only inspection, triage, System Report comparison, and Trash-move script generation (this repository).",
       rm_2_badge: "Planned — v2.0.0+",
       rm_2_t: "MLIC (Mac Legacy Inspector and Cleaner)",
       rm_2_p: "A separate future project adding built-in quarantine and guided in-app cleaning workflows.",
       footer_copy: "© 2026 IORI SOFT — Released under the MIT License."
     },
     ja: {
-      page_title: "Mac Legacy Inspector (MLI) — Apple Silicon Mac の古い Intel アプリ・残骸を安全に棚卸し",
+      page_title: "Mac Legacy Inspector (MLI) — Apple Silicon Mac の古い Intel アプリ・残骸を可視化",
       nav_features: "特徴",
-      nav_workflow: "安全設計",
+      nav_workflow: "仕組みと免責事項",
       nav_download: "ダウンロード",
-      nav_uninstall: "アンインストール",
       hero_badge: "v1.6.2 • macOS 14.0+ • Apple Silicon • MIT オープンソース",
       hero_h1_1: "Mac に残る古い Intel アプリと",
-      hero_h1_2: "残骸ファイルを、安全に可視化。",
-      hero_lead: "Mac Legacy Inspector (MLI) は、100% ネイティブ Swift で動く macOS アプリです。Intel 専用バイナリ・常駐設定・KEXT・/usr/local・残骸フォルダを数秒で横断調査し、アプリ内で勝手に削除することなく安全に仕分けできます。",
+      hero_h1_2: "残骸ファイルを、一覧で可視化。",
+      hero_lead: "Mac Legacy Inspector (MLI) は、100% ネイティブ Swift で動く macOS 調査ツールです。Intel 専用バイナリ・常駐設定・KEXT・/usr/local・残骸フォルダを数秒で横断調査し、ユーザー確認用のゴミ箱移動スクリプト (.txt) を作成します。",
       btn_download_dmg: "DMG をダウンロード (v1.6.2)",
       btn_github: "GitHub で見る",
       hero_meta_1: "Python / Xcode CLT 不要",
@@ -109,19 +112,22 @@
       mock_sb_1: "削除候補",
       mock_sb_2: "削除注意（稼働中）",
       mock_sb_3: "システムレポートのみ",
-      mock_footer: "読み取り専用スキャン • 安全ロック付きゴミ箱移動スクリプト (.txt) を出力",
+      mock_sel_all: "全選択(削除)",
+      mock_clear: "全解除",
+      mock_footer: "読み取り専用スキャン • ゴミ箱移動スクリプト (.txt) 出力",
+      mock_caption: "※ 画面イメージ（ダミー項目によるプレビュー）",
       eyebrow_why: "主な特徴",
-      why_title: "Apple Silicon 移行後の棚卸しを、安全かつ徹底的に。",
-      why_lead: "Intel Mac からのデータ移行で引き継がれた古い常駐設定や KEXT、Intel 専用アプリを、数秒でまとめて見つけ出します。",
+      why_title: "Apple Silicon 移行後の棚卸しを、数秒で可視化。",
+      why_lead: "Intel Mac からのデータ移行で引き継がれた古い常駐設定や KEXT、Intel 専用アプリをまとめて見つけ出します。",
       feat_1_t: "100% ネイティブ Swift 実装",
       feat_1_p: "Mach-O / FAT ヘッダを Swift で直接解析。Python も Xcode Command Line Tools も一切不要で、初期化直後の Mac でもそのまま動きます。",
       feat_2_t: "システムレポートとの突合比較",
       feat_2_p: "MLI の直接スキャン結果と system_profiler (システムレポート) を自動比較。深い階層に隠れた Intel/32bit アプリも見逃しません。",
-      feat_3_t: "アプリ内では一切ファイルを変更しない",
-      feat_3_p: "スキャンも仕分けも完全な読み取り専用。1クリックで「削除 / 残す」を仕分けし、中身を目視確認できるゴミ箱移動スクリプト (.txt) を書き出します。",
+      feat_3_t: "アプリ本体はファイルを削除しない",
+      feat_3_p: "MLI は調査と仕分け、ゴミ箱移動スクリプト (.txt) の作成までを行います。アプリ内から勝手にファイルを変更・削除することはありません。",
       eyebrow_scan: "8つの調査カテゴリ",
       scan_title: "macOS 全体を横断スキャン。",
-      scan_lead: "ps / launchctl / kextstat / systemextensionsctl で稼働・登録状態を確認し、動作中の項目は最優先で「削除注意」として保護します。",
+      scan_lead: "ps / launchctl / kextstat / systemextensionsctl で稼働・登録状態を確認し、動作中の項目は「削除注意」として明示します。",
       st_1_t: "アプリケーション",
       st_1_p: "/Applications や ~/Applications の Intel 専用・32bit・長期未更新アプリ。",
       st_2_t: "LaunchAgents / Daemons",
@@ -138,15 +144,17 @@
       st_7_p: "本体アプリが消えたあとに取り残された孤立サポートフォルダ。",
       st_8_t: "パッケージ履歴 (pkgutil)",
       st_8_p: "サードパーティ製インストーラの導入履歴を収集し、検出項目と関連付け。",
-      eyebrow_wf: "安全第一のワークフロー",
-      wf_title: "3ステップ。いつでも元に戻せる安心設計。",
-      wf_lead: "いきなりの一括削除はしません。確認からゴミ箱移動まで、すべて自分の目で確かめながら進められます。",
-      wf_1_t: "スキャン（読み取り専用）",
-      wf_1_p: "数秒で Mac 全体を調査し、「削除注意（稼働中）」「削除候補」「要確認」へ自動分類します。",
-      wf_2_t: "1クリックで仕分け",
-      wf_2_p: "各行のボタンで「削除 / 残す / 未設定」を切り替え。「残す」を付けた項目は全選択しても保護されます。",
-      wf_3_t: "安全なゴミ箱移動スクリプト出力",
-      wf_3_p: "先頭に安全ロック (exit 1)、一意なゴミ箱退避フォルダ (mktemp)、元パス・所有者記録 (manifest.txt)、同一ボリューム検査を備えた .txt を出力します。",
+      eyebrow_wf: "動作範囲と責任の切り分け",
+      wf_title: "MLI はファイルを削除しません。実行と移動はユーザーの責任です。",
+      wf_lead: "調査・スクリプト生成と、実際のファイル移動操作を明確に分離しています。",
+      wf_1_t: "MLI はファイルの削除を行わない",
+      wf_1_p: "MLI 本体の動作は読み取り専用のスキャンと仕分けのみです。アプリから対象ファイルの移動・変更・削除を行うことはありません。",
+      wf_2_t: "ゴミ箱移動スクリプトを MLI が作成",
+      wf_2_p: "仕分け結果をもとに、先頭ロック (exit 1)・一意な退避フォルダ (mktemp)・元パス記録 (manifest.txt)・同一ボリューム検査を備えた .txt スクリプトを作成します。",
+      wf_3_t: "実行と対象ファイルの移動はユーザーの責任",
+      wf_3_p: "作成されたスクリプトの中身の確認、ロック解除、ターミナルでの実行、および対象ファイルの移動・削除はすべてユーザー自身の判断と責任で行ってください。",
+      disclaimer_title: "免責事項",
+      disclaimer_body: "本アプリ（MLI）および本アプリが作成したスクリプトの使用により、データの消失、アプリの動作不良、システム障害その他いかなる不具合・損害が発生した場合であっても、開発者（IORI SOFT）は一切の責任を負いません。スクリプトを実行する際は、必ず対象パスをご自身で確認し、必要に応じてバックアップを取得したうえでご利用ください。",
       eyebrow_dl: "ダウンロードと初回起動",
       dl_title: "Mac Legacy Inspector v1.6.2 を入手",
       dl_lead: "MIT ライセンスの無料オープンソースソフトウェアです。macOS 14.0 (Sonoma) 以降の Apple Silicon Mac に対応しています。",
@@ -174,7 +182,7 @@
       rm_title: "役割を分けた 2 つのエディション。",
       rm_1_badge: "公開中 — v1.6.2",
       rm_1_t: "MLI (Mac Legacy Inspector)",
-      rm_1_p: "読み取り専用の調査・仕分け・システムレポート比較・ゴミ箱移動スクリプト出力に特化した安全版（本リポジトリ）。",
+      rm_1_p: "読み取り専用の調査・仕分け・システムレポート比較・ゴミ箱移動スクリプト作成に特化（本リポジトリ）。",
       rm_2_badge: "開発予定 — v2.0.0〜",
       rm_2_t: "MLIC (Mac Legacy Inspector and Cleaner)",
       rm_2_p: "アプリ本体に隔離・クリーニング機能を搭載する別プロジェクトとして展開予定です。",
@@ -184,18 +192,18 @@
 
   const MOCK_DATA = {
     delete: [
-      { title: "OldScannerUtility.app", sub: "/Applications/OldScannerUtility.app • Intel (x86_64) • 5.4 yrs", badge: "badge-del", labelEn: "Delete", labelJa: "削除" },
-      { title: "com.legacy.updater.plist", sub: "~/Library/LaunchAgents/com.legacy.updater.plist • Missing target", badge: "badge-del", labelEn: "Delete", labelJa: "削除" },
-      { title: "LegacyDriver.kext", sub: "/Library/Extensions/LegacyDriver.kext • Unloaded • Intel", badge: "badge-del", labelEn: "Delete", labelJa: "削除" }
+      { num: 1, title: "OldScannerUtility.app", tagClass: "tag-del-cand", tagEn: "Delete Cand.", tagJa: "削除候補", sub: "/Applications/OldScannerUtility.app • Intel (x86_64) • 5.4y", pillClass: "pill-del", pillEn: "Del", pillJa: "削除" },
+      { num: 2, title: "com.legacy.updater.plist", tagClass: "tag-del-cand", tagEn: "Delete Cand.", tagJa: "削除候補", sub: "~/Library/LaunchAgents/com.legacy.updater.plist • Missing target", pillClass: "pill-del", pillEn: "Del", pillJa: "削除" },
+      { num: 3, title: "LegacyDriver.kext", tagClass: "tag-del-cand", tagEn: "Delete Cand.", tagJa: "削除候補", sub: "/Library/Extensions/LegacyDriver.kext • Unloaded • Intel", pillClass: "pill-unset", pillEn: "−", pillJa: "−" }
     ],
     caution: [
-      { title: "com.vendor.audio.daemon", sub: "/Library/LaunchDaemons/com.vendor.audio.daemon.plist • Registered", badge: "badge-warn", labelEn: "Caution", labelJa: "削除注意" },
-      { title: "HelperTool", sub: "/Library/PrivilegedHelperTools/com.vendor.helper • Running", badge: "badge-warn", labelEn: "Caution", labelJa: "削除注意" },
-      { title: "LegacySync.app", sub: "/Applications/LegacySync.app • Active process • Keep", badge: "badge-keep", labelEn: "Keep", labelJa: "残す" }
+      { num: 1, title: "com.vendor.audio.daemon", tagClass: "tag-caution", tagEn: "Caution", tagJa: "削除注意", sub: "/Library/LaunchDaemons/com.vendor.audio.daemon.plist • Registered", pillClass: "pill-keep", pillEn: "Keep", pillJa: "残す" },
+      { num: 2, title: "HelperTool", tagClass: "tag-caution", tagEn: "Caution", tagJa: "削除注意", sub: "/Library/PrivilegedHelperTools/com.vendor.helper • Running", pillClass: "pill-keep", pillEn: "Keep", pillJa: "残す" },
+      { num: 3, title: "LegacySync.app", tagClass: "tag-caution", tagEn: "Caution", tagJa: "削除注意", sub: "/Applications/LegacySync.app • Active process", pillClass: "pill-keep", pillEn: "Keep", pillJa: "残す" }
     ],
     sysrep: [
-      { title: "PrinterUtility.app", sub: "/Library/Printers/Vendor/PrinterUtility.app • Intel (x86_64)", badge: "badge-warn", labelEn: "Review", labelJa: "要確認" },
-      { title: "LegacyUninstaller.app", sub: "/Library/Application Support/Vendor/Uninstaller.app • Intel", badge: "badge-del", labelEn: "Delete", labelJa: "削除" }
+      { num: 1, title: "PrinterUtility.app", tagClass: "tag-review", tagEn: "Review", tagJa: "要確認", sub: "/Library/Printers/Vendor/PrinterUtility.app • Intel (x86_64)", pillClass: "pill-unset", pillEn: "−", pillJa: "−" },
+      { num: 2, title: "LegacyUninstaller.app", tagClass: "tag-del-cand", tagEn: "Delete Cand.", tagJa: "削除候補", sub: "/Library/Application Support/Vendor/Uninstaller.app • Intel", pillClass: "pill-del", pillEn: "Del", pillJa: "削除" }
     ]
   };
 
@@ -215,11 +223,15 @@
     const rows = MOCK_DATA[currentTab] || MOCK_DATA.delete;
     container.innerHTML = rows.map(r => `
       <div class="mac-row">
+        <span class="row-num">${r.num}</span>
         <div class="row-main">
-          <div class="row-title">${r.title}</div>
+          <div class="row-head">
+            <span class="row-title">${r.title}</span>
+            <span class="row-tag ${r.tagClass}">${currentLang === "ja" ? r.tagJa : r.tagEn}</span>
+          </div>
           <div class="row-sub">${r.sub}</div>
         </div>
-        <span class="badge ${r.badge}">${currentLang === "ja" ? r.labelJa : r.labelEn}</span>
+        <span class="triage-pill ${r.pillClass}">${currentLang === "ja" ? r.pillJa : r.pillEn}</span>
       </div>
     `).join("");
   }
