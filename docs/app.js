@@ -82,7 +82,7 @@
       nav_disclaimer: "免責事項",
       nav_download: "ダウンロード",
       hero_badge: "v1.6.2 • macOS 14.0+ • Apple Silicon • MIT オープンソース",
-      hero_h1: "Apple Silicon Mac 上の古い Intel 専用アプリを棚卸し・仕分け。",
+      hero_h1: "Apple Silicon Mac の古い Intel 専用アプリを棚卸し・仕分け。",
       hero_lead: "Swift 製 macOS アプリです。Mach-O 直接解析とシステムレポート突合で不要項目を一覧化し、ユーザー確認用のゴミ箱移動スクリプト (.txt) を作成します。",
       btn_download_dmg: "DMG をダウンロード (v1.6.2)",
       btn_github: "GitHub で見る",
