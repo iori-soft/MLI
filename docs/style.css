@@ -22,7 +22,12 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
@@ -361,6 +366,7 @@ code {
 .card {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-card);
+  min-width: 0;
 }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
 .card-title-wrap { display: flex; align-items: center; gap: 8px; }
@@ -391,7 +397,7 @@ code {
 .disclaimer-title { font-size: 0.92rem; font-weight: 800; color: var(--warn-text); margin: 0 0 6px; }
 .disclaimer-box p { margin: 0; font-size: 0.87rem; color: #713f12; line-height: 1.72; }
 
-.code-box { background: var(--surface-code); border: 1px solid #334155; border-radius: 10px; overflow: hidden; margin-top: 12px; }
+.code-box { background: var(--surface-code); border: 1px solid #334155; border-radius: 10px; overflow: hidden; margin-top: 12px; max-width: 100%; }
 .code-head {
   display: flex; align-items: center; justify-content: space-between;
   padding: 7px 12px; background: rgba(255, 255, 255, 0.05);
@@ -402,10 +408,10 @@ code {
   color: #f8fafc; font-family: inherit; font-size: 0.73rem; font-weight: 600; padding: 3px 9px; border-radius: 6px; cursor: pointer;
 }
 .copy-btn:hover { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; }
-.code-box pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.79rem; line-height: 1.58; color: #f1f5f9; }
+.code-box pre { margin: 0; padding: 12px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; font-family: var(--font-mono); font-size: 0.79rem; line-height: 1.58; color: #f1f5f9; }
 
 .clean-list { margin: 10px 0 0; padding-left: 18px; color: var(--text-muted); font-size: 0.87rem; }
-.clean-list li { margin-bottom: 6px; }
+.clean-list li { margin-bottom: 6px; overflow-wrap: anywhere; word-break: break-word; }
 .dl-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
 .footer {
