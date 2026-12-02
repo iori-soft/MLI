@@ -185,7 +185,7 @@
 
   let currentLang = "en";
   let currentView = "top";
-  let isDark = false;
+  let isDark = true;
   let selectedIdx = 0;
 
   function detectLang() {
