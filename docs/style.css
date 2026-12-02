@@ -111,7 +111,7 @@ code {
 .hero-cta-col { display: flex; flex-direction: column; gap: 10px; min-width: 198px; align-items: stretch; }
 .mascot-wrap {
   width: 164px;
-  height: 124px;
+  height: 104px;
   margin: 0 auto 2px;
   animation: floatCloud 3.6s ease-in-out infinite;
   display: grid;
