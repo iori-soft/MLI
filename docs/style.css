@@ -110,17 +110,19 @@ code {
 .hero-submeta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--text-subtle); }
 .hero-cta-col { display: flex; flex-direction: column; gap: 10px; min-width: 198px; align-items: stretch; }
 .mascot-wrap {
-  width: 156px;
-  height: 128px;
-  margin: 0 auto -6px;
+  width: 164px;
+  height: 124px;
+  margin: 0 auto 2px;
   animation: floatCloud 3.6s ease-in-out infinite;
   display: grid;
   place-items: center;
   touch-action: none;
   user-select: none;
+  position: relative;
+  z-index: 5;
 }
 .mascot-float {
-  width: 156px;
+  width: 160px;
   height: auto;
   cursor: grab;
   user-select: none;

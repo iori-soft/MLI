@@ -431,52 +431,56 @@
 
     applyLang(detectLang());
 
-    // Interactive spin for the cloud mascot (drag in circles or click to spin!)
+    // Interactive 2D spring-drag + spin for the cloud mascot!
     const cloud = document.getElementById("mascot-cloud");
     if (cloud) {
-      let angle = 0;
-      let velocity = 0;
+      let x = 0, y = 0;
+      let vx = 0, vy = 0;
+      let angle = 0, va = 0;
       let dragging = false;
-      let lastPointerAngle = 0;
-      let totalMoved = 0;
+      let startClientX = 0, startClientY = 0;
+      let lastClientX = 0, lastClientY = 0;
+      let totalDist = 0;
       let rafId = null;
-
-      function getPointerAngle(e) {
-        const r = cloud.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        const cy = r.top + r.height / 2;
-        return Math.atan2(e.clientY - cy, e.clientX - cx) * (180 / Math.PI);
-      }
-
-      function normalizeDelta(d) {
-        while (d > 180) d -= 360;
-        while (d < -180) d += 360;
-        return d;
-      }
 
       function tick() {
         if (!dragging) {
-          angle += velocity;
-          velocity *= 0.94;
-          if (Math.abs(velocity) < 0.08) {
-            velocity = 0;
-            // Gently settle back near upright (nearest multiple of 360)
-            const target = Math.round(angle / 360) * 360;
-            const diff = target - angle;
-            if (Math.abs(diff) > 0.3) {
-              angle += diff * 0.1;
-              cloud.style.transform = `rotate(${angle.toFixed(2)}deg)`;
-              rafId = requestAnimationFrame(tick);
-              return;
-            } else {
-              angle = target;
-              cloud.style.transform = `rotate(${angle.toFixed(2)}deg)`;
-              rafId = null;
-              return;
-            }
+          // Spring physics back to (0, 0) + nearest upright 360deg
+          const k = 0.14;
+          const damp = 0.82;
+          vx = (vx - x * k) * damp;
+          vy = (vy - y * k) * damp;
+          x += vx;
+          y += vy;
+
+          angle += va;
+          va *= 0.92;
+          const targetAngle = Math.round(angle / 360) * 360;
+          const aDiff = targetAngle - angle;
+          if (Math.abs(va) < 1.2) {
+            va += aDiff * 0.08;
+            va *= 0.84;
+          }
+
+          const settled =
+            Math.abs(x) < 0.15 && Math.abs(y) < 0.15 &&
+            Math.abs(vx) < 0.15 && Math.abs(vy) < 0.15 &&
+            Math.abs(aDiff) < 0.3 && Math.abs(va) < 0.15;
+
+          if (settled) {
+            x = 0; y = 0; vx = 0; vy = 0;
+            angle = targetAngle; va = 0;
+            cloud.style.transform = `translate3d(0px, 0px, 0) rotate(${angle}deg)`;
+            rafId = null;
+            return;
           }
         }
-        cloud.style.transform = `rotate(${angle.toFixed(2)}deg)${dragging ? " scale(1.05)" : ""}`;
+
+        const speed = Math.min(24, Math.hypot(vx, vy));
+        const scaleX = dragging ? 1.05 : 1 + speed * 0.004;
+        const scaleY = dragging ? 1.05 : 1 - speed * 0.003;
+        cloud.style.transform =
+          `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg) scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`;
         rafId = requestAnimationFrame(tick);
       }
 
@@ -486,9 +490,12 @@
 
       cloud.addEventListener("pointerdown", e => {
         dragging = true;
-        totalMoved = 0;
-        velocity = 0;
-        lastPointerAngle = getPointerAngle(e);
+        totalDist = 0;
+        vx = 0; vy = 0; va = 0;
+        startClientX = e.clientX - x;
+        startClientY = e.clientY - y;
+        lastClientX = e.clientX;
+        lastClientY = e.clientY;
         cloud.classList.add("is-dragging");
         cloud.setPointerCapture(e.pointerId);
         startLoop();
@@ -496,21 +503,35 @@
 
       cloud.addEventListener("pointermove", e => {
         if (!dragging) return;
-        const cur = getPointerAngle(e);
-        const delta = normalizeDelta(cur - lastPointerAngle);
-        lastPointerAngle = cur;
-        angle += delta;
-        velocity = delta;
-        totalMoved += Math.abs(delta);
+        const dx = e.clientX - lastClientX;
+        const dy = e.clientY - lastClientY;
+        lastClientX = e.clientX;
+        lastClientY = e.clientY;
+        totalDist += Math.hypot(dx, dy);
+
+        // Soft rubber-band clamp so it can swing freely up/down/left/right
+        const rawX = e.clientX - startClientX;
+        const rawY = e.clientY - startClientY;
+        const maxRange = 95;
+        x = Math.max(-maxRange, Math.min(maxRange, rawX));
+        y = Math.max(-maxRange, Math.min(maxRange, rawY));
+
+        // Follow motion with lively tilt & swirl rotation
+        vx = dx * 0.7;
+        vy = dy * 0.7;
+        const swirl = (dx * 0.85) + (dy * (x >= 0 ? 0.35 : -0.35));
+        angle += swirl;
+        va = swirl * 0.65;
       });
 
-      function endDrag(e) {
+      function endDrag() {
         if (!dragging) return;
         dragging = false;
         cloud.classList.remove("is-dragging");
-        if (totalMoved < 6) {
-          // Playful spin on a simple click/tap
-          velocity = 22;
+        if (totalDist < 6) {
+          // Cheerful bounce + 360 spin on a simple click/tap
+          vy = -12;
+          va = 22;
         }
         startLoop();
       }
